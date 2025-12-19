@@ -1,0 +1,34 @@
+{
+  "productName": "XKCD Widget",
+  "version": "1.0.0",
+  "identifier": "com.xkcd.widget",
+  "build": {
+    "beforeDevCommand": "npm run dev -- --host 127.0.0.1 --port 5174",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5174",
+    "frontendDist": "../dist"
+  },
+  "bundle": {
+    "icon": ["icons/icon.ico", "icons/icon.icns", "icons/icon.png"]
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "XKCD Widget",
+        "width": 420,
+        "height": 640,
+        "x": 20,
+        "y": 20,
+        "resizable": false,
+        "fullscreen": false,
+        "alwaysOnTop": false,
+        "decorations": false,
+        "transparent": true,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri: http://127.0.0.1:5174; img-src 'self' data: tauri: https://imgs.xkcd.com http://127.0.0.1:5174; style-src 'self' 'unsafe-inline' http://127.0.0.1:5174; script-src 'self' 'unsafe-inline' tauri: http://127.0.0.1:5174; connect-src 'self' tauri: http://127.0.0.1:5174 https://xkcd.com"
+    }
+  }
+}
